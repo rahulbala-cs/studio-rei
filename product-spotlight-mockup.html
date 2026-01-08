@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Black Hole Pack 32L | Product Story</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --color-primary: #0e7490;
+            --color-primary-dark: #155e75;
+            --color-dark: #1a1a1a;
+            --color-gray: #6b7280;
+            --color-light: #f9fafb;
+            --color-cream: #fef7ed;
+            --font-display: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-dark);
+            line-height: 1.6;
+        }
+
+        /* CMS Field Indicator */
+        .cms-field {
+            position: relative;
+        }
+        .cms-field::before {
+            content: attr(data-field);
+            position: absolute;
+            top: -20px;
+            left: 0;
+            background: #ef4444;
+            color: white;
+            font-size: 9px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: monospace;
+            z-index: 100;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .cms-field:hover::before {
+            opacity: 1;
+        }
+
+        /* Toggle for field indicators */
+        .field-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            font-family: var(--font-body);
+        }
+        .field-toggle:hover {
+            background: #dc2626;
+        }
+
+        body.show-fields .cms-field::before {
+            opacity: 1;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            background: var(--color-dark);
+        }
+
+        .hero-image {
+            position: relative;
+            background: #2a2a2a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+        }
+
+        .hero-image-placeholder {
+            text-align: center;
+            color: rgba(255,255,255,0.3);
+            padding: 40px;
+        }
+
+        .hero-image-placeholder svg {
+            width: 120px;
+            height: 120px;
+            margin-bottom: 20px;
+        }
+
+        .hero-image-placeholder p {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* If we have an actual image */
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 80px;
+            color: white;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: 4rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            text-transform: none;
+        }
+
+        .hero-description {
+            font-size: 1.25rem;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-bottom: 40px;
+            line-height: 1.8;
+        }
+
+        .hero-price {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            margin-bottom: 40px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 18px 50px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            align-self: flex-start;
+        }
+
+        .hero-cta:hover {
+            background: var(--color-primary-dark);
+        }
+
+        /* ===== LONG DESCRIPTION / STORY SECTION ===== */
+        .story-section {
+            padding: 100px 60px;
+            background: white;
+        }
+
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .section-label {
+            font-size: 11px;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .story-content {
+            font-size: 1.1rem;
+            color: var(--color-gray);
+            font-weight: 300;
+            line-height: 1.9;
+        }
+
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .story-content h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            color: var(--color-dark);
+            margin: 2rem 0 1rem;
+            font-weight: 400;
+            text-transform: none;
+        }
+
+        .story-content strong {
+            font-weight: 600;
+            color: var(--color-dark);
+        }
+
+        /* ===== LIFESTYLE IMAGE SECTION ===== */
+        .lifestyle-section {
+            height: 60vh;
+            min-height: 400px;
+            background: #e5e7eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lifestyle-placeholder {
+            text-align: center;
+            color: var(--color-gray);
+        }
+
+        .lifestyle-placeholder svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 15px;
+            opacity: 0.5;
+        }
+
+        .lifestyle-placeholder p {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .lifestyle-section img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== COLORS & SIZES SECTION ===== */
+        .variants-section {
+            padding: 100px 60px;
+            background: var(--color-light);
+        }
+
+        .variants-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .variants-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            margin-top: 60px;
+        }
+
+        .variant-group h3 {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            color: var(--color-dark);
+        }
+
+        /* Colors */
+        .colors-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .color-item {
+            text-align: center;
+        }
+
+        .color-swatch {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+        }
+
+        .color-item.out-of-stock .color-swatch {
+            opacity: 0.4;
+        }
+
+        .color-item.out-of-stock .color-swatch::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 70%;
+            height: 2px;
+            background: rgba(0,0,0,0.5);
+            transform: translate(-50%, -50%) rotate(-45deg);
+        }
+
+        .color-name {
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .color-status {
+            font-size: 10px;
+            color: var(--color-gray);
+        }
+
+        /* Sizes */
+        .sizes-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .size-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background: white;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .size-item.out-of-stock {
+            opacity: 0.5;
+            border-left-color: var(--color-gray);
+        }
+
+        .size-name {
+            font-weight: 600;
+        }
+
+        .size-details {
+            font-size: 12px;
+            color: var(--color-gray);
+        }
+
+        .size-price {
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        /* ===== TECH SPECS SECTION ===== */
+        .specs-section {
+            padding: 100px 60px;
+            background: var(--color-dark);
+            color: white;
+        }
+
+        .specs-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .specs-container .section-label {
+            color: var(--color-primary);
+            text-align: center;
+        }
+
+        .specs-title {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: none;
+        }
+
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .spec-item {
+            padding: 30px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+        }
+
+        .spec-name {
+            font-size: 11px;
+            color: rgba(255,255,255,0.6);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+
+        .spec-value {
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        /* ===== FEATURES SECTION (from supplementary_content.feature_highlights) ===== */
+        .features-section {
+            padding: 100px 60px;
+            background: white;
+        }
+
+        .features-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .features-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: none;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .feature-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--color-gray);
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        /* ===== MATERIALS SECTION (from supplementary_content.material_details) ===== */
+        .materials-section {
+            padding: 100px 60px;
+            background: linear-gradient(135deg, #064e3b 0%, #065f46 100%);
+            color: white;
+        }
+
+        .materials-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .materials-container .section-label {
+            color: #6ee7b7;
+            text-align: center;
+        }
+
+        .materials-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: none;
+        }
+
+        .materials-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .material-card {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .material-badge {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .material-card h4 {
+            font-size: 1rem;
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .material-card p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+            font-weight: 300;
+            line-height: 1.7;
+        }
+
+        .material-tag {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 5px 12px;
+            background: rgba(255,255,255,0.2);
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 3px;
+        }
+
+        /* ===== CARE SECTION (from supplementary_content.care_instructions) ===== */
+        .care-section {
+            padding: 100px 60px;
+            background: var(--color-light);
+        }
+
+        .care-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .care-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: none;
+        }
+
+        .care-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .care-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            padding: 20px;
+            background: white;
+        }
+
+        .care-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .care-text {
+            font-size: 0.9rem;
+            color: var(--color-gray);
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* ===== FAQ SECTION (from supplementary_content.faq_section) ===== */
+        .faq-section {
+            padding: 100px 60px;
+            background: white;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            text-align: center;
+            margin-bottom: 60px;
+            text-transform: none;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            text-align: left;
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--color-dark);
+        }
+
+        .faq-question:hover {
+            color: var(--color-primary);
+        }
+
+        .faq-question svg {
+            width: 20px;
+            height: 20px;
+            color: var(--color-gray);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.open .faq-question svg {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 300px;
+        }
+
+        .faq-answer p {
+            padding-bottom: 25px;
+            font-size: 0.95rem;
+            color: var(--color-gray);
+            font-weight: 300;
+            line-height: 1.8;
+        }
+
+        /* ===== CTA SECTION ===== */
+        .cta-section {
+            padding: 100px 60px;
+            background: var(--color-cream);
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 30px;
+            text-transform: none;
+        }
+
+        .cta-price {
+            font-family: var(--font-display);
+            font-size: 3rem;
+            color: var(--color-dark);
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: var(--color-primary);
+            color: white;
+            padding: 20px 60px;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            background: var(--color-primary-dark);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-image {
+                min-height: 50vh;
+            }
+
+            .hero-content {
+                padding: 60px 40px;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .variants-grid {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .specs-grid,
+            .features-grid,
+            .materials-grid,
+            .care-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content {
+                padding: 40px 30px;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            section {
+                padding: 60px 30px;
+            }
+        }
+
+        /* Field mapping legend */
+        .field-legend {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+            font-size: 11px;
+            max-width: 300px;
+            z-index: 1000;
+            display: none;
+        }
+
+        body.show-fields .field-legend {
+            display: block;
+        }
+
+        .field-legend h4 {
+            font-size: 12px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .field-legend ul {
+            list-style: none;
+        }
+
+        .field-legend li {
+            padding: 3px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Toggle button to show CMS field mappings -->
+    <button class="field-toggle" onclick="document.body.classList.toggle('show-fields')">
+        Toggle CMS Fields
+    </button>
+
+    <!-- Field Legend -->
+    <div class="field-legend">
+        <h4>CMS Field Mapping</h4>
+        <ul>
+            <li>🔴 Hover elements to see field names</li>
+            <li>📦 All data from "bags" content type</li>
+        </ul>
+    </div>
+
+    <!-- ===== HERO SECTION ===== -->
+    <!-- Uses: title, short_description, price, main_product_image -->
+    <section class="hero">
+        <div class="hero-image">
+            <!-- CMS Field: main_product_image -->
+            <div class="hero-image-placeholder cms-field" data-field="main_product_image">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                </svg>
+                <p>main_product_image</p>
+                <p style="font-size: 10px; margin-top: 5px; opacity: 0.5;">Upload in Contentstack</p>
+            </div>
+        </div>
+        <div class="hero-content">
+            <h1 class="hero-title cms-field" data-field="title">Black Hole Pack 32L</h1>
+            <p class="hero-description cms-field" data-field="short_description">Built to haul your gear through any adventure. Our iconic Black Hole Pack features a burly, weather-resistant exterior and a cavernous main compartment that swallows everything from climbing gear to daily essentials.</p>
+            <div class="hero-price cms-field" data-field="price">$169</div>
+            <a href="#" class="hero-cta">Add to Bag</a>
+        </div>
+    </section>
+
+    <!-- ===== STORY SECTION ===== -->
+    <!-- Uses: long_description (Rich Text) -->
+    <section class="story-section">
+        <div class="story-container">
+            <span class="section-label">The Story</span>
+            <div class="story-content cms-field" data-field="long_description">
+                <p>The <strong>Black Hole Pack 32L</strong> is the workhorse of our bag collection. Born from the demands of climbers, travelers, and everyday adventurers, this pack combines bombproof durability with thoughtful organization.</p>
+                <p>Made from 100% recycled polyester ripstop with a TPU-film laminate and DWR finish, it laughs off rain, snow, and the inevitable coffee spill. The padded laptop sleeve fits most 15" laptops, while the daisy chain lash points let you attach extra gear for summit pushes or airport sprints.</p>
+                <h3>Why We Made This</h3>
+                <p>We believe the best gear is the gear you use for everything. The Black Hole Pack transitions seamlessly from crag to office to international terminal—no gear changes required.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== LIFESTYLE IMAGE SECTION ===== -->
+    <!-- Uses: lifestyle_hero_image -->
+    <section class="lifestyle-section cms-field" data-field="lifestyle_hero_image">
+        <div class="lifestyle-placeholder">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <p>lifestyle_hero_image</p>
+            <p style="font-size: 10px; margin-top: 5px;">High-res editorial/outdoor shot</p>
+        </div>
+    </section>
+
+    <!-- ===== COLORS & SIZES SECTION ===== -->
+    <!-- Uses: color_variants[], size_variants[] -->
+    <section class="variants-section">
+        <div class="variants-container">
+            <span class="section-label" style="text-align: center; display: block;">Choose Your Style</span>
+            <div class="variants-grid">
+                <!-- Colors -->
+                <div class="variant-group">
+                    <h3 class="cms-field" data-field="color_variants">Available Colors</h3>
+                    <div class="colors-list">
+                        <div class="color-item cms-field" data-field="color_variants[0]">
+                            <div class="color-swatch" style="background-color: #1a1a1a;"></div>
+                            <div class="color-name">Black</div>
+                            <div class="color-status">In Stock</div>
+                        </div>
+                        <div class="color-item cms-field" data-field="color_variants[1]">
+                            <div class="color-swatch" style="background-color: #5a5a5a;"></div>
+                            <div class="color-name">Forge Grey</div>
+                            <div class="color-status">In Stock</div>
+                        </div>
+                        <div class="color-item cms-field" data-field="color_variants[2]">
+                            <div class="color-swatch" style="background-color: #0047AB;"></div>
+                            <div class="color-name">Cobalt Blue</div>
+                            <div class="color-status">In Stock</div>
+                        </div>
+                        <div class="color-item out-of-stock cms-field" data-field="color_variants[3]">
+                            <div class="color-swatch" style="background-color: #2d5a3d;"></div>
+                            <div class="color-name">Nouveau Green</div>
+                            <div class="color-status">Out of Stock</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sizes -->
+                <div class="variant-group">
+                    <h3 class="cms-field" data-field="size_variants">Available Sizes</h3>
+                    <div class="sizes-list">
+                        <div class="size-item cms-field" data-field="size_variants[0]">
+                            <div>
+                                <div class="size-name">25L</div>
+                                <div class="size-details">48cm x 28cm x 15cm • 25 Liters</div>
+                            </div>
+                            <div class="size-price">$149 (-$20)</div>
+                        </div>
+                        <div class="size-item cms-field" data-field="size_variants[1]">
+                            <div>
+                                <div class="size-name">32L</div>
+                                <div class="size-details">53cm x 31cm x 18cm • 32 Liters</div>
+                            </div>
+                            <div class="size-price">$169</div>
+                        </div>
+                        <div class="size-item cms-field" data-field="size_variants[2]">
+                            <div>
+                                <div class="size-name">40L</div>
+                                <div class="size-details">58cm x 35cm x 22cm • 40 Liters</div>
+                            </div>
+                            <div class="size-price">$199 (+$30)</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TECH SPECS SECTION ===== -->
+    <!-- Uses: tech_specs[] (spec_name, spec_value) -->
+    <section class="specs-section">
+        <div class="specs-container">
+            <span class="section-label">Technical Details</span>
+            <h2 class="specs-title">Built to Perform</h2>
+            <div class="specs-grid cms-field" data-field="tech_specs[]">
+                <div class="spec-item">
+                    <div class="spec-name">Volume</div>
+                    <div class="spec-value">32 Liters</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Weight</div>
+                    <div class="spec-value">1 lb 13.9 oz (850g)</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Material</div>
+                    <div class="spec-value">100% Recycled Polyester Ripstop</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Water Resistance</div>
+                    <div class="spec-value">TPU-Film Laminate + DWR Finish</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Laptop Sleeve</div>
+                    <div class="spec-value">Fits up to 15" laptop</div>
+                </div>
+                <div class="spec-item">
+                    <div class="spec-name">Closure</div>
+                    <div class="spec-value">Two-way zipper with storm flap</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES SECTION ===== -->
+    <!-- Uses: supplementary_content.feature_highlights.features[] -->
+    <section class="features-section">
+        <div class="features-container">
+            <span class="section-label" style="text-align: center; display: block;">Key Features</span>
+            <h2 class="features-title cms-field" data-field="supplementary_content.feature_highlights.section_title">Built for Adventure</h2>
+            <div class="features-grid cms-field" data-field="supplementary_content.feature_highlights.features[]">
+                <div class="feature-card">
+                    <h4>Bombproof Durability</h4>
+                    <p>The recycled polyester ripstop with TPU laminate can handle being tossed into truck beds, dragged through airports, and stuffed under bus seats. It's built for the long haul.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Smart Organization</h4>
+                    <p>External zippered pocket for quick-grab items, internal mesh organizer pockets, and a dedicated padded laptop sleeve keep everything in its place.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Comfortable Carry</h4>
+                    <p>Contoured, padded shoulder straps and a breathable back panel make all-day carry comfortable, whether you're navigating city streets or mountain trails.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MATERIALS SECTION ===== -->
+    <!-- Uses: supplementary_content.material_details.materials[] -->
+    <section class="materials-section">
+        <div class="materials-container">
+            <span class="section-label">Our Commitment</span>
+            <h2 class="materials-title cms-field" data-field="supplementary_content.material_details.section_title">Materials & Sustainability</h2>
+            <div class="materials-grid cms-field" data-field="supplementary_content.material_details.materials[]">
+                <div class="material-card">
+                    <div class="material-badge">♻️</div>
+                    <h4>100% Recycled Polyester Ripstop</h4>
+                    <p>Made from post-consumer recycled plastic bottles. Each 32L pack keeps approximately 23 bottles out of landfills and oceans.</p>
+                    <span class="material-tag">Recycled</span>
+                </div>
+                <div class="material-card">
+                    <div class="material-badge">🌿</div>
+                    <h4>TPU-Film Laminate</h4>
+                    <p>A thermoplastic polyurethane film bonded to the fabric provides exceptional water resistance without the use of PFCs.</p>
+                </div>
+                <div class="material-card">
+                    <div class="material-badge">🤝</div>
+                    <h4>Fair Trade Certified™ Sewn</h4>
+                    <p>This product is sewn in a Fair Trade Certified™ factory, which means the workers who made it earned a premium for their labor.</p>
+                    <span class="material-tag">Fair Trade</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CARE INSTRUCTIONS SECTION ===== -->
+    <!-- Uses: supplementary_content.care_instructions.care_items[] -->
+    <section class="care-section">
+        <div class="care-container">
+            <span class="section-label" style="text-align: center; display: block;">Product Care</span>
+            <h2 class="care-title cms-field" data-field="supplementary_content.care_instructions.section_title">Care & Maintenance</h2>
+            <div class="care-grid cms-field" data-field="supplementary_content.care_instructions.care_items[]">
+                <div class="care-item">
+                    <span class="care-icon">💧</span>
+                    <span class="care-text">Spot clean with mild soap and lukewarm water for everyday dirt and stains</span>
+                </div>
+                <div class="care-item">
+                    <span class="care-icon">💨</span>
+                    <span class="care-text">Always air dry away from direct sunlight and heat sources to preserve the DWR coating</span>
+                </div>
+                <div class="care-item">
+                    <span class="care-icon">❌</span>
+                    <span class="care-text">Never machine wash or tumble dry - this will damage the waterproof laminate</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FAQ SECTION ===== -->
+    <!-- Uses: supplementary_content.faq_section.faq_items[] -->
+    <section class="faq-section">
+        <div class="faq-container">
+            <span class="section-label" style="text-align: center; display: block;">Questions & Answers</span>
+            <h2 class="faq-title cms-field" data-field="supplementary_content.faq_section.section_title">Frequently Asked Questions</h2>
+            <div class="faq-list cms-field" data-field="supplementary_content.faq_section.faq_items[]">
+                <div class="faq-item open">
+                    <button class="faq-question">
+                        Is this pack waterproof?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>The Black Hole Pack is highly water-resistant thanks to its TPU-film laminate and DWR finish. It will keep your gear dry in rain and snow, but we don't recommend full submersion. For kayaking or extreme wet conditions, check out our fully waterproof dry bags.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        Can I take this as a carry-on?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Yes! The 32L version fits most airline carry-on requirements (53cm x 31cm x 18cm). The 25L version fits under the seat on most aircraft. Always check with your specific airline for their current size restrictions.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        How do I clean this pack?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Spot clean with mild soap and water. For deeper cleaning, hand wash in cold water with a mild detergent, rinse thoroughly, and air dry away from direct heat or sunlight. Do not machine wash or dry.</p>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button class="faq-question">
+                        What's the warranty on this bag?
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Like all our products, the Black Hole Pack comes with our Ironclad Guarantee. If you're not satisfied or if the product doesn't perform as expected, we'll repair, replace, or refund it. No time limits, no receipts required.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA SECTION ===== -->
+    <!-- Uses: title, price -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <span class="section-label" style="display: block; margin-bottom: 20px;">Ready for Adventure?</span>
+            <h2 class="cta-title cms-field" data-field="title">Black Hole Pack 32L</h2>
+            <div class="cta-price cms-field" data-field="price">$169</div>
+            <a href="#" class="cta-btn">Add to Bag</a>
+        </div>
+    </section>
+
+    <script>
+        // FAQ Toggle
+        document.querySelectorAll('.faq-question').forEach(button => {
+            button.addEventListener('click', () => {
+                const item = button.parentElement;
+                const isOpen = item.classList.contains('open');
+                document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+                if (!isOpen) {
+                    item.classList.add('open');
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>

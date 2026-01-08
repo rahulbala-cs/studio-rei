@@ -1,0 +1,376 @@
+# Creating & Registering Studio Components
+
+A step-by-step guide for building Studio-compatible components.
+
+---
+
+## Part 1: Design Tokens
+
+### Step 1: Create the design tokens file
+
+Create `src/studio/register-design-tokens.ts`:
+
+```typescript
+import { registerDesignTokens } from '@contentstack/studio-react'
+
+registerDesignTokens(
+  {
+    colorTokens: {
+      primary: '#004D6E',
+      secondary: '#EBF9FB',
+      accent: '#38748e',
+    },
+    spaceTokens: {
+      '4xl': '4rem',
+      '5xl': '5rem',
+    },
+    border: {
+      color: {
+        secondary: '#E7ECFF',
+      },
+    },
+  },
+  {
+    allowDefaultDesignTokens: false,  // Use only custom tokens
+    allowedValuesLevel: 'arbitrary',  // Allow any CSS values
+  }
+)
+```
+
+### Step 2: Import in studio index
+
+```typescript
+// src/studio/index.ts
+import './register-design-tokens'
+```
+
+---
+
+## Part 2: Creating Components
+
+### Key Concepts
+
+| Concept | Description |
+|---------|-------------|
+| **Props** | Data passed to component (text, images, numbers) |
+| **Slots** | Areas where other components can be dropped |
+| **Styles** | Style props that Studio can control |
+| **Cslptag** | Special prop for live preview binding |
+
+---
+
+## Example 1: Basic Component with Props & Styles
+
+### Step 1: Create the React Component
+
+`src/components/testimony/user-testimony.tsx`
+
+```typescript
+import { type Cslptag } from '@contentstack/studio-react'
+
+interface UserTestimonyProps {
+  // Data props
+  quote?: string
+  userName?: string
+  userTitle?: string
+  userImage?: string
+  
+  // CSLP tags for live preview binding
+  $quote?: Cslptag
+  $userName?: Cslptag
+  $userTitle?: Cslptag
+  $userImage?: Cslptag
+  
+  // Style props (passed by Studio)
+  className?: string           // maps to 'default' style
+  quoteSectionStyles?: string
+  quoteStyles?: string
+  nameStyles?: string
+  titleStyles?: string
+}
+
+export function UserTestimony({
+  quote = 'Default quote text...',
+  $quote,
+  userName = 'John Doe',
+  $userName,
+  userTitle = 'Job Title',
+  $userTitle,
+  userImage,
+  $userImage,
+  className = '',
+  quoteStyles = '',
+  nameStyles = '',
+  titleStyles = '',
+}: UserTestimonyProps) {
+  return (
+    <div className={`bg-gray-100 rounded-xl p-6 ${className}`}>
+      {/* Spread $quote for live preview binding */}
+      <p className={`text-base ${quoteStyles}`} {...$quote}>
+        "{quote}"
+      </p>
+      
+      {userImage && (
+        <img src={userImage} alt={userName} {...$userImage} />
+      )}
+      
+      <h4 className={`font-bold ${nameStyles}`} {...$userName}>
+        {userName}
+      </h4>
+      
+      <p className={`text-sm ${titleStyles}`} {...$userTitle}>
+        {userTitle}
+      </p>
+    </div>
+  )
+}
+```
+
+### Step 2: Register the Component
+
+`src/studio/register-components.ts`
+
+```typescript
+import { registerComponents } from '@contentstack/studio-react'
+import { UserTestimony } from '@/components/testimony/user-testimony'
+
+registerComponents([
+  {
+    type: 'user-testimony',
+    displayName: 'User Testimony',
+    description: 'A testimonial card with quote, name, and profile',
+    component: UserTestimony,
+    thumbnailUrl: 'https://example.com/thumbnail.png',
+    
+    // Define editable props
+    props: {
+      quote: {
+        type: 'string',
+        displayName: 'Quote',
+        defaultValue: 'This product is amazing!',
+      },
+      userName: {
+        type: 'string',
+        displayName: 'User Name',
+        defaultValue: 'Sarah T',
+      },
+      userTitle: {
+        type: 'string',
+        displayName: 'User Title',
+        defaultValue: 'Marketing Manager',
+      },
+      userImage: {
+        type: 'imageurl',
+        displayName: 'Profile Picture',
+      },
+    },
+    
+    // Define styleable areas
+    styles: {
+      default: {
+        displayName: 'Card',  // Styles the root element
+      },
+      quoteStyles: {
+        displayName: 'Quote Text',
+        styleSections: ['typography'],  // Only show typography options
+      },
+      nameStyles: {
+        displayName: 'Name',
+        styleSections: ['typography'],
+      },
+      titleStyles: {
+        displayName: 'Title',
+        styleSections: ['typography'],
+      },
+    },
+  },
+])
+```
+
+---
+
+## Example 2: Container Component with Slots
+
+### Step 1: Create the React Component
+
+`src/components/testimony/testimony-section.tsx`
+
+```typescript
+import type { ReactNode } from 'react'
+
+interface TestimonySectionProps {
+  // Slot props - receive child components
+  titleSection?: ReactNode
+  testimonies?: ReactNode
+  
+  // Style props
+  className?: string
+  containerStyles?: string
+}
+
+export function TestimonySection({ 
+  titleSection,
+  testimonies,
+  className = '',
+  containerStyles = '',
+}: TestimonySectionProps) {
+  return (
+    <div className={`w-full py-10 px-5 ${className}`}>
+      {/* Title slot */}
+      <div className="text-center">
+        {titleSection || <h2>What Our Users Say</h2>}
+      </div>
+      
+      {/* Testimonies slot - grid layout for dropped components */}
+      {testimonies && (
+        <div className={`grid grid-cols-2 gap-6 ${containerStyles}`}>
+          {testimonies}
+        </div>
+      )}
+    </div>
+  )
+}
+```
+
+### Step 2: Register with Slots
+
+```typescript
+{
+  type: 'testimony-section',
+  displayName: 'Testimony Section',
+  description: 'Container for multiple testimonies. Drag User Testimony components here.',
+  component: TestimonySection,
+  thumbnailUrl: 'https://example.com/thumbnail.png',
+  
+  props: {
+    // Slots are defined as props with type: 'slot'
+    titleSection: {
+      type: 'slot',
+      displayName: 'Title Section',
+      helpText: 'Add a header component here',
+    },
+    testimonies: {
+      type: 'slot',
+      displayName: 'Testimonies',
+      helpText: 'Drag and drop User Testimony components here',
+    },
+  },
+  
+  styles: {
+    default: {
+      displayName: 'Section',
+    },
+    containerStyles: {
+      displayName: 'Grid Container',
+    },
+  },
+},
+```
+
+---
+
+## Example 3: Multi-Slot Container
+
+### Step 1: Create the Component
+
+`src/components/feature-section/FeatureContainer.tsx`
+
+```typescript
+interface FeatureContainerProps {
+  typographySection: React.ReactNode
+  cardsSection: React.ReactNode
+  rightSection: React.ReactNode
+}
+
+export function FeatureContainer({
+  typographySection,
+  cardsSection,
+  rightSection,
+}: FeatureContainerProps) {
+  return (
+    <section className="grid grid-cols-2 gap-10 px-10 py-30">
+      <div className="space-y-10">
+        <div className="space-y-3">{typographySection}</div>
+        <div className="grid grid-cols-2 gap-4">{cardsSection}</div>
+      </div>
+      <div>{rightSection}</div>
+    </section>
+  )
+}
+```
+
+### Step 2: Register with Multiple Slots
+
+```typescript
+{
+  type: 'feature-container',
+  displayName: 'Feature Container',
+  description: 'Container with typography, cards, and right section areas',
+  component: FeatureContainer,
+  thumbnailUrl: 'https://example.com/thumbnail.png',
+  
+  props: {
+    typographySection: {
+      type: 'slot',
+      displayName: 'Typography Section',
+      helpText: 'Place headers and descriptions here',
+    },
+    cardsSection: {
+      type: 'slot',
+      displayName: 'Cards Section',
+      helpText: 'Place your cards here',
+    },
+    rightSection: {
+      type: 'slot',
+      displayName: 'Right Section',
+      helpText: 'Place images or other content here',
+    },
+  },
+},
+```
+
+---
+
+## Quick Reference
+
+### Prop Types
+
+| Type | Use For | Example |
+|------|---------|---------|
+| `string` | Text content | Title, description |
+| `number` | Numeric values | Count, price |
+| `imageurl` | Image picker | Hero image, icon |
+| `href` | Links/URLs | CTA button link |
+| `slot` | Nested components | Container areas |
+| `array` | List of items | Feature cards |
+
+### Style Sections
+
+| Section | Controls |
+|---------|----------|
+| `typography` | Font, size, color, weight |
+| `border` | Border width, style, color, radius |
+| `background` | Background color, image |
+
+### Naming Convention
+
+| Component Prop | Registration Key |
+|----------------|------------------|
+| `className` | `default` in styles |
+| `containerStyles` | `containerStyles` in styles |
+| `$propName` | CSLP tag (auto-handled) |
+
+---
+
+## Checklist for New Components
+
+- [ ] Create React component with typed props
+- [ ] Add `$propName` Cslptag props for editable fields
+- [ ] Add style props (e.g., `className`, `containerStyles`)
+- [ ] Spread CSLP tags on elements: `{...$propName}`
+- [ ] Use `ReactNode` type for slot props
+- [ ] Import component in `register-components.ts`
+- [ ] Add registration object with `type`, `component`, `props`
+- [ ] Add `styles` for styleable areas
+- [ ] Add `thumbnailUrl` for visual picker
+
