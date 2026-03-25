@@ -134,7 +134,8 @@ export default function Home({ params }) {
 
         {/* Featured Studio Section - Fixed position after modular blocks */}
         <StudioRenderer 
-          compositionUid="featured" 
+          compositionUid="featured"
+          url="/"
           searchParams={searchParamsObj}
           locale={params.locale}
         />

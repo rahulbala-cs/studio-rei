@@ -36,7 +36,7 @@ export const getSEODataByUrl = async (contentType, url, locale) => {
             'Content-Type': 'application/json',
             'Accept': 'application/json',
             'access_token': process.env.CONTENTSTACK_DELIVERY_TOKEN,
-            'branch': process.env.CONTENTSTACK_BRANCH || 'main'
+            'branch': process.env.CONTENTSTACK_BRANCH || 'main',
         },
         body: JSON.stringify({ 
             query: graphqlQuery,
@@ -96,7 +96,7 @@ export const getSEODataByTypeByTaxonomyLocation= async (contentType, locale, ter
             'Content-Type': 'application/json',
             'Accept': 'application/json',
             'access_token': process.env.CONTENTSTACK_DELIVERY_TOKEN,
-            'branch': process.env.CONTENTSTACK_BRANCH || 'main'
+            'branch': process.env.CONTENTSTACK_BRANCH || 'main',
         },
         body: JSON.stringify({ 
             query: graphqlQuery,

@@ -2,6 +2,7 @@
 
 import "@/lib/studio";
 import { onEntryChange } from "@/lib/cstack";
+import { usePersonalize } from "@/lib/personalize.context";
 import {
   StudioComponent,
   useCompositionData,
@@ -60,8 +61,13 @@ export default function StudioRenderer(props) {
     }
   };
 
-  // Get variant alias from search params
-  const variantAlias = searchParams?.variantAlias;
+  const personalizeSDK = usePersonalize();
+
+  // Get variant alias from the Personalize Edge SDK (same approach as cstack.js)
+  // Falls back to URL search params for Studio Visual Builder preview
+  const variantAlias = personalizeSDK
+    ? personalizeSDK.getVariantAliases().join(',') || undefined
+    : searchParams?.variantAlias || undefined;
 
   // Detect Studio editor mode from search params
   const isStudioMode = !!(
@@ -309,26 +315,13 @@ export default function StudioRenderer(props) {
       );
     }
 
-    // For published pages, show a simpler error
-    return (
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          justifyContent: "center",
-          minHeight: 300,
-          padding: 40,
-        }}
-      >
-        <h3 style={{ margin: 0, marginBottom: 8, color: "#333" }}>
-          Page Not Found
-        </h3>
-        <p style={{ margin: 0, color: "#666" }}>
-          The requested content could not be found.
-        </p>
-      </div>
-    );
+    // For published pages, silently hide the zone if no composition has been created yet
+    if (errorId === "COMPOSITION_NOT_FOUND" || canFallback) {
+      return null;
+    }
+
+    // Other errors — render nothing on published pages to avoid breaking the layout
+    return null;
   }
 
   // Render the composition

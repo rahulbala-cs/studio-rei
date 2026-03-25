@@ -83,6 +83,7 @@ registerDesignTokens(
   {
     allowDefaultDesignTokens: true,
     allowedValuesLevel: 'tokens',
+  //  allowedValuesLevel: 'arbitrary',
   }
 )
 

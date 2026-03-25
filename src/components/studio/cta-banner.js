@@ -30,6 +30,7 @@ export default function CTABanner({
 	$secondaryCtaText,
 	secondaryCtaLink = '#',
 	backgroundColor = '#fef7ed',
+	textAlignment = 'center',
 	className = '',
 	containerStyles = '',
 	labelStyles = '',
@@ -39,6 +40,12 @@ export default function CTABanner({
 	ctaStyles = '',
 	secondaryCtaStyles = '',
 }) {
+	const alignmentClasses = {
+		left: 'text-left',
+		center: 'text-center',
+		right: 'text-right',
+	}
+
 	const normalizedPrice = (() => {
 		if (typeof price === 'number' && Number.isFinite(price)) {
 			return price
@@ -63,7 +70,7 @@ export default function CTABanner({
 
 	return (
 		<section
-			className={`py-24 px-6 lg:px-16 text-center ${className}`}
+			className={`py-24 px-6 lg:px-16 ${alignmentClasses[textAlignment] || alignmentClasses.center} ${className}`}
 			style={{ backgroundColor }}
 		>
 			<div className={`max-w-2xl mx-auto ${containerStyles}`}>
@@ -101,7 +108,9 @@ export default function CTABanner({
 					{formattedPrice}
 				</div>
 
-				<div className="flex flex-col sm:flex-row gap-4 justify-center">
+				<div className={`flex flex-col sm:flex-row gap-4 ${
+					textAlignment === 'left' ? 'justify-start' : textAlignment === 'right' ? 'justify-end' : 'justify-center'
+				}`}>
 					<a
 						href={ctaLink}
 						className={`inline-block bg-cyan-600 hover:bg-cyan-700 text-white px-12 py-4 text-sm font-semibold uppercase tracking-widest transition-colors ${ctaStyles}`}
