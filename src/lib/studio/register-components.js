@@ -332,16 +332,19 @@ registerComponents([
     styles: {
       default: {
         displayName: 'Section Container',
+        styleSections: 'none',
       },
       imageStyles: {
         displayName: 'Image',
+        styleSections: 'none',
       },
       overlayStyles: {
         displayName: 'Overlay',
+        styleSections: 'none',
       },
       textStyles: {
         displayName: 'Overlay Text',
-        styleSections: ['typography'],
+        styleSections: 'none',
       },
     },
   },
