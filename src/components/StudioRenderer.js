@@ -115,10 +115,10 @@ export default function StudioRenderer(props) {
           // `only: ["main_product_image.url"]` which does not reliably return the
           // asset object from the Delivery API. Adding the parent field ensures
           // the asset object is present so `.url` bindings resolve in Visual Builder.
-          only: ["locale", "main_product_image"],
+          only: ["locale", "main_product_image", "lifestyle_hero_image"],
         },
         bags: {
-          only: ["locale", "main_product_image"],
+          only: ["locale", "main_product_image", "lifestyle_hero_image"],
         },
       },
     }

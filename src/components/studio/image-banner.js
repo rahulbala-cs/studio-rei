@@ -73,11 +73,11 @@ export default function ImageBanner({
 			{/* Overlay */}
 			{overlay && (
 				<div
-					className={`absolute inset-0 bg-black/40 flex items-center justify-center ${overlayStyles}`}
+					className={`absolute inset-0 bg-black/40 flex items-center justify-center pointer-events-none ${overlayStyles}`}
 				>
 					{overlayText && (
 						<h2
-							className={`text-white text-3xl lg:text-5xl font-light text-center px-6 ${textStyles}`}
+							className={`text-white text-3xl lg:text-5xl font-light text-center px-6 pointer-events-auto ${textStyles}`}
 							style={{ fontFamily: "'Playfair Display', serif" }}
 							{...$overlayText}
 						>
